@@ -1,0 +1,271 @@
+@use "sass:map";
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+// CSS Custom Properties for Theming
+:root {
+  // Light theme colors
+  --bg: #{map.get($colors, light-bg)};
+  --fg: #{map.get($colors, light-fg)};
+  --surface: #{map.get($colors, light-surface)};
+  --border: #{map.get($colors, light-border)};
+  --muted: #{map.get($colors, light-muted)};
+  --primary: #{map.get($colors, primary)};
+  --danger: #{map.get($colors, danger)};
+  --success: #{map.get($colors, success)};
+}
+
+[data-theme="dark"] {
+  // Dark theme colors
+  --bg: #{map.get($colors, dark-bg)};
+  --fg: #{map.get($colors, dark-fg)};
+  --surface: #{map.get($colors, dark-surface)};
+  --border: #{map.get($colors, dark-border)};
+  --muted: #{map.get($colors, dark-muted)};
+  --primary: #{map.get($colors, primary-dark)};
+  --danger: #{map.get($colors, danger)};
+  --success: #{map.get($colors, success)};
+}
+
+// Reset and base styles
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Typography
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: map.get($font-weights, semibold);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: map.get($font-sizes, 3xl);
+}
+
+h2 {
+  font-size: map.get($font-sizes, 2xl);
+}
+
+h3 {
+  font-size: map.get($font-sizes, xl);
+}
+
+h4 {
+  font-size: map.get($font-sizes, lg);
+}
+
+h5 {
+  font-size: map.get($font-sizes, md);
+}
+
+h6 {
+  font-size: map.get($font-sizes, sm);
+}
+
+p {
+  margin: 0;
+}
+
+// Links
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Forms
+label {
+  display: block;
+  font-weight: map.get($font-weights, medium);
+  margin-bottom: map.get($spacing, xs);
+  color: var(--fg);
+}
+
+// Buttons
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+// Images
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Lists
+ul,
+ol {
+  list-style: none;
+}
+
+// Tables
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+// Focus styles for accessibility
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+// Utility classes
+.sr-only {
+  @include visually-hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 map.get($spacing, lg);
+
+  @include respond-to(sm) {
+    padding: 0 map.get($spacing, xl);
+  }
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+.mb-1 {
+  margin-bottom: map.get($spacing, xs);
+}
+.mb-2 {
+  margin-bottom: map.get($spacing, sm);
+}
+.mb-3 {
+  margin-bottom: map.get($spacing, md);
+}
+.mb-4 {
+  margin-bottom: map.get($spacing, lg);
+}
+.mb-6 {
+  margin-bottom: map.get($spacing, xl);
+}
+.mb-8 {
+  margin-bottom: map.get($spacing, 2xl);
+}
+
+.mt-0 {
+  margin-top: 0;
+}
+.mt-1 {
+  margin-top: map.get($spacing, xs);
+}
+.mt-2 {
+  margin-top: map.get($spacing, sm);
+}
+.mt-3 {
+  margin-top: map.get($spacing, md);
+}
+.mt-4 {
+  margin-top: map.get($spacing, lg);
+}
+.mt-6 {
+  margin-top: map.get($spacing, xl);
+}
+.mt-8 {
+  margin-top: map.get($spacing, 2xl);
+}
+
+// Animation for theme switching
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+// App layout styles
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: map.get($z-index, sticky);
+
+  .header-content {
+    @include flex-between;
+    padding: map.get($spacing, lg) 0;
+
+    @include respond-to(sm) {
+      padding: map.get($spacing, xl) 0;
+    }
+  }
+
+  .logo {
+    h1 {
+      font-size: map.get($font-sizes, lg);
+      font-weight: map.get($font-weights, bold);
+      color: var(--primary);
+      margin: 0;
+
+      @include respond-to(sm) {
+        font-size: map.get($font-sizes, xl);
+      }
+    }
+  }
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

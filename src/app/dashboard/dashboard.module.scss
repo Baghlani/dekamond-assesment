@@ -1,0 +1,305 @@
+@use "sass:map";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.container {
+  min-height: 100vh;
+  padding: map.get($spacing, xl);
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @include respond-to(md) {
+    padding: map.get($spacing, 2xl);
+  }
+}
+
+.header {
+  @include flex-between;
+  gap: map.get($spacing, xl);
+  margin-bottom: map.get($spacing, 3xl);
+  padding-bottom: map.get($spacing, xl);
+  border-bottom: 1px solid var(--border);
+
+  @media (max-width: map.get($breakpoints, md)) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: map.get($spacing, lg);
+  }
+}
+
+.welcome {
+  @include flex($align: center);
+  gap: map.get($spacing, lg);
+  flex: 1;
+
+  @media (max-width: map.get($breakpoints, sm)) {
+    flex-direction: column;
+    text-align: center;
+    gap: map.get($spacing, md);
+  }
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.avatarImage {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--border);
+  background-color: var(--surface);
+
+  @include respond-to(md) {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0; // Allow text to wrap
+}
+
+.title {
+  font-size: map.get($font-sizes, xl);
+  font-weight: map.get($font-weights, bold);
+  color: var(--fg);
+  margin-bottom: map.get($spacing, sm);
+
+  @include respond-to(md) {
+    font-size: map.get($font-sizes, 2xl);
+  }
+}
+
+.greeting {
+  color: var(--muted);
+  font-size: map.get($font-sizes, md);
+  line-height: 1.5;
+  margin: 0;
+
+  strong {
+    color: var(--fg);
+    font-weight: map.get($font-weights, semibold);
+  }
+}
+
+.logoutButton {
+  flex-shrink: 0;
+
+  @media (max-width: map.get($breakpoints, md)) {
+    align-self: center;
+  }
+}
+
+.content {
+  display: grid;
+  gap: map.get($spacing, xl);
+  grid-template-columns: 1fr;
+
+  @include respond-to(md) {
+    grid-template-columns: 2fr 1fr;
+    gap: map.get($spacing, 2xl);
+  }
+}
+
+.card {
+  @include card;
+  padding: map.get($spacing, xl);
+  @include slide-up;
+
+  &:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  @include respond-to(md) {
+    padding: map.get($spacing, 2xl);
+  }
+}
+
+.cardTitle {
+  font-size: map.get($font-sizes, lg);
+  font-weight: map.get($font-weights, semibold);
+  color: var(--fg);
+  margin-bottom: map.get($spacing, lg);
+
+  @include respond-to(md) {
+    font-size: map.get($font-sizes, xl);
+  }
+}
+
+.profileDetails {
+  display: flex;
+  flex-direction: column;
+  gap: map.get($spacing, lg);
+}
+
+.detail {
+  @include flex($justify: space-between, $align: flex-start);
+  gap: map.get($spacing, md);
+  padding: map.get($spacing, md) 0;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  @media (max-width: map.get($breakpoints, sm)) {
+    flex-direction: column;
+    gap: map.get($spacing, xs);
+  }
+}
+
+.label {
+  font-weight: map.get($font-weights, medium);
+  color: var(--muted);
+  flex-shrink: 0;
+  min-width: 80px;
+}
+
+.value {
+  color: var(--fg);
+  font-weight: map.get($font-weights, normal);
+  word-break: break-word;
+  text-align: right;
+
+  @media (max-width: map.get($breakpoints, sm)) {
+    text-align: left;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: map.get($spacing, md);
+}
+
+// Skeleton loading styles
+.skeleton {
+  @include fade-in;
+}
+
+.skeletonHeader {
+  @include flex($align: center);
+  gap: map.get($spacing, lg);
+  margin-bottom: map.get($spacing, 3xl);
+  padding-bottom: map.get($spacing, xl);
+  border-bottom: 1px solid var(--border);
+}
+
+.skeletonAvatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    color-mix(in srgb, var(--surface) 90%, var(--muted) 10%) 50%,
+    var(--surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+
+  @include respond-to(md) {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+.skeletonText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: map.get($spacing, md);
+}
+
+.skeletonLine {
+  height: 1rem;
+  border-radius: map.get($radius, sm);
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    color-mix(in srgb, var(--surface) 90%, var(--muted) 10%) 50%,
+    var(--surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+
+  &:first-child {
+    height: 1.5rem;
+  }
+}
+
+.skeletonContent {
+  display: grid;
+  gap: map.get($spacing, xl);
+}
+
+.skeletonCard {
+  @include card;
+  padding: map.get($spacing, xl);
+  display: flex;
+  flex-direction: column;
+  gap: map.get($spacing, lg);
+
+  @include respond-to(md) {
+    padding: map.get($spacing, 2xl);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: map.get($breakpoints, sm)) {
+  .container {
+    padding: map.get($spacing, lg);
+  }
+
+  .content {
+    gap: map.get($spacing, lg);
+  }
+
+  .card {
+    padding: map.get($spacing, lg);
+  }
+
+  .cardTitle {
+    font-size: map.get($font-sizes, lg);
+  }
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+  .card {
+    border-width: 2px;
+  }
+
+  .avatarImage {
+    border-width: 3px;
+  }
+}
+
+// Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+
+  .skeletonAvatar,
+  .skeletonLine {
+    animation: none;
+    background: var(--surface);
+  }
+
+  .skeleton {
+    animation: none;
+  }
+}

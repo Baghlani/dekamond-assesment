@@ -1,0 +1,199 @@
+@use "sass:map";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.container {
+  min-height: 100vh;
+  @include flex-center;
+  padding: map.get($spacing, lg);
+  background: linear-gradient(
+    135deg,
+    var(--bg) 0%,
+    color-mix(in srgb, var(--surface) 80%, var(--primary) 20%) 100%
+  );
+
+  @include respond-to(md) {
+    padding: map.get($spacing, 2xl);
+  }
+}
+
+.card {
+  @include card;
+  width: 100%;
+  max-width: 400px;
+  padding: map.get($spacing, 2xl);
+  @include slide-up;
+
+  @include respond-to(sm) {
+    padding: map.get($spacing, 3xl);
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: map.get($spacing, 2xl);
+}
+
+.title {
+  font-size: map.get($font-sizes, 2xl);
+  font-weight: map.get($font-weights, bold);
+  color: var(--fg);
+  margin-bottom: map.get($spacing, md);
+
+  @include respond-to(sm) {
+    font-size: map.get($font-sizes, 3xl);
+  }
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: map.get($font-sizes, md);
+  line-height: 1.5;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: map.get($spacing, xl);
+}
+
+.inputGroup {
+  position: relative;
+}
+
+.submitButton {
+  margin-top: map.get($spacing, sm);
+  font-weight: map.get($font-weights, semibold);
+
+  &:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: map.get($shadows, md);
+  }
+
+  &:not(:disabled):active {
+    transform: translateY(0);
+  }
+}
+
+.errorMessage {
+  @include flex($align: center);
+  gap: map.get($spacing, sm);
+  padding: map.get($spacing, md) map.get($spacing, lg);
+  background-color: color-mix(in srgb, var(--danger) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+  border-radius: map.get($radius, md);
+  color: var(--danger);
+  font-size: map.get($font-sizes, sm);
+  font-weight: map.get($font-weights, medium);
+  text-align: left;
+
+  @include fade-in(0.2s);
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  font-size: map.get($font-sizes, md);
+}
+
+.footer {
+  margin-top: map.get($spacing, 2xl);
+  text-align: center;
+  padding-top: map.get($spacing, xl);
+  border-top: 1px solid var(--border);
+}
+
+.footerText {
+  color: var(--muted);
+  font-size: map.get($font-sizes, sm);
+  line-height: 1.5;
+}
+
+// Loading states
+.card:has(.submitButton[disabled]) {
+  .inputGroup {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+}
+
+// Focus management
+.form {
+  &:focus-within .inputGroup:not(:focus-within) {
+    opacity: 0.8;
+  }
+}
+
+// Animation for error appearance
+.errorMessage {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 100px;
+  }
+}
+
+// Mobile optimizations
+@media (max-width: map.get($breakpoints, sm)) {
+  .container {
+    padding: map.get($spacing, md);
+    align-items: stretch;
+  }
+
+  .card {
+    min-height: 100vh;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    border: none;
+    @include flex($direction: column, $justify: center);
+  }
+
+  .title {
+    font-size: map.get($font-sizes, xl);
+  }
+
+  .subtitle {
+    font-size: map.get($font-sizes, sm);
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .card {
+    border-width: 2px;
+  }
+
+  .errorMessage {
+    border-width: 2px;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+
+  .submitButton {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+  .errorMessage {
+    animation: none;
+  }
+}

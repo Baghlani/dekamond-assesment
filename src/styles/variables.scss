@@ -1,0 +1,110 @@
+// Color Palette
+$colors: (
+  primary: #6f42c1,
+  primary-dark: #9a7ff0,
+  secondary: #6c757d,
+  success: #198754,
+  danger: #dc3545,
+  warning: #ffc107,
+  info: #0dcaf0,
+
+  // Light theme
+  light-bg: #ffffff,
+  light-fg: #111111,
+  light-border: #e9ecef,
+  light-surface: #f8f9fa,
+  light-muted: #6c757d,
+
+  // Dark theme
+  dark-bg: #0b0b0d,
+  dark-fg: #e6e6e6,
+  dark-border: #2d3748,
+  dark-surface: #1a202c,
+  dark-muted: #a0aec0,
+);
+
+// Spacing Scale
+$spacing: (
+  xs: 0.25rem,
+  // 4px
+  sm: 0.5rem,
+  // 8px
+  md: 0.75rem,
+  // 12px
+  lg: 1rem,
+  // 16px
+  xl: 1.5rem,
+  // 24px
+  2xl: 2rem,
+  // 32px
+  3xl: 3rem,
+  // 48px
+  4xl: 4rem,
+  // 64px
+);
+
+// Border Radius
+$radius: (
+  sm: 0.25rem,
+  md: 0.375rem,
+  lg: 0.5rem,
+  xl: 0.75rem,
+);
+
+// Font Sizes
+$font-sizes: (
+  xs: 0.75rem,
+  sm: 0.875rem,
+  md: 1rem,
+  lg: 1.125rem,
+  xl: 1.25rem,
+  2xl: 1.5rem,
+  3xl: 1.875rem,
+  4xl: 2.25rem,
+);
+
+// Font Weights
+$font-weights: (
+  normal: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+);
+
+// Shadows
+$shadows: (
+  sm: (
+    0 1px 2px 0 rgba(0, 0, 0, 0.05),
+  ),
+  md: (
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+  ),
+  lg: (
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05),
+  ),
+  xl: (
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04),
+  ),
+);
+
+// Breakpoints
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+// Z-index Scale
+$z-index: (
+  dropdown: 1000,
+  sticky: 1020,
+  fixed: 1030,
+  modal-backdrop: 1040,
+  modal: 1050,
+  popover: 1060,
+  tooltip: 1070,
+);

@@ -1,0 +1,88 @@
+@use "sass:map";
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: map.get($spacing, xs);
+  width: 100%;
+}
+
+.label {
+  font-size: map.get($font-sizes, sm);
+  font-weight: map.get($font-weights, medium);
+  color: var(--fg);
+  margin-bottom: 0;
+
+  &:has(+ .input:required)::after {
+    content: " *";
+    color: var(--danger);
+  }
+}
+
+.input {
+  @include input-base;
+
+  &:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--border) 70%, var(--primary) 30%);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: color-mix(in srgb, var(--surface) 90%, var(--muted) 10%);
+  }
+
+  // Remove browser default styles for number inputs
+  &[type="number"] {
+    -moz-appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  // RTL support for phone numbers
+  &[inputmode="tel"],
+  &[type="tel"] {
+    direction: ltr;
+    text-align: left;
+  }
+}
+
+.inputError {
+  border-color: var(--danger);
+
+  &:focus {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--danger);
+  }
+}
+
+.error {
+  font-size: map.get($font-sizes, xs);
+  color: var(--danger);
+  font-weight: map.get($font-weights, medium);
+  display: flex;
+  align-items: center;
+  gap: map.get($spacing, xs);
+
+  &::before {
+    content: "⚠";
+    font-size: map.get($font-sizes, sm);
+    line-height: 1;
+  }
+}
+
+.helperText {
+  font-size: map.get($font-sizes, xs);
+  color: var(--muted);
+  line-height: 1.4;
+}
